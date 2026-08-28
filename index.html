@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){
+    w[l]=w[l]||[];
+    w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+    var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),
+        dl=l!='dataLayer'?'&l='+l:'';
+    j.async=true;
+    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NXJ6NHVV');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <title>Analytics Test</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      line-height: 1.5;
+    }
+
+    button, a.phone {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 14px 20px;
+      font-size: 18px;
+    }
+
+    #formBlock {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+    }
+
+    .space {
+      height: 1000px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+  <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXJ6NHVV"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<h1>Тест аналитики</h1>
+
+<p>Страница для проверки Google Tag Manager, GA4 и Яндекс Метрики.</p>
+
+<button
+  id="click_form_button"
+  class="click_form_button t-btn js-open-form"
+  onclick="openForm()">
+  Открыть форму
+</button>
+
+<br>
+
+<a
+  id="click_phone"
+  class="phone click_phone"
+  href="tel:+79990000000"
+  onclick="dataLayer.push({event:'click_phone'});">
+  +7 999 000-00-00
+</a>
+
+<div id="formBlock">
+  <h2>Форма</h2>
+
+  <form id="send_form" onsubmit="sendForm(event)">
+    <input type="text" placeholder="Имя" required>
+    <br><br>
+    <input type="email" placeholder="Email" required>
+    <br><br>
+    <button type="submit">Отправить форму</button>
+  </form>
+
+  <p id="success" style="display:none;">
+    Форма отправлена
+  </p>
+</div>
+
+<div class="space"></div>
+
+<h2>50% страницы</h2>
+<p>Прокрути страницу ниже для проверки глубины прокрутки.</p>
+
+<div class="space"></div>
+
+<h2>Конец страницы</h2>
+
+<script>
+function openForm() {
+  document.getElementById('formBlock').style.display = 'block';
+
+  dataLayer.push({
+    event: 'click_form_button'
+  });
+}
+
+function sendForm(e) {
+  e.preventDefault();
+
+  dataLayer.push({
+    event: 'send_form'
+  });
+
+  document.getElementById('success').style.display = 'block';
+}
+
+let scrollSent = false;
+
+window.addEventListener('scroll', function() {
+  const scrollPercent =
+    (window.scrollY + window.innerHeight) /
+    document.documentElement.scrollHeight * 100;
+
+  if (scrollPercent >= 50 && !scrollSent) {
+    scrollSent = true;
+
+    dataLayer.push({
+      event: 'scroll_50'
+    });
+  }
+});
+</script>
+
+</body>
+</html>
